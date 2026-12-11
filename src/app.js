@@ -243,6 +243,8 @@ function renderArticle(id) {
   const cat=categoryBySlug(a.category);
   const author = authorBySlug(a.author) || { name: "Redacția NFM" };
   const body=markdownToHtml(a.body||"");
+  const articleUrl = new URL(location.href);
+  articleUrl.hash = `/article/${encodeURIComponent(id)}`;
   const gallery=a.gallery||[];
   const sources=normalizeSources(a.source_url);
   const sourceMarkup=sources.length ? `
@@ -264,6 +266,7 @@ function renderArticle(id) {
     </header>
     ${a.hero_image?`<figure class="hero-figure"><img src="${esc(a.hero_image)}" alt="${esc(a.hero_caption||a.title)}" loading="eager"><figcaption>${esc(a.hero_caption||"")}</figcaption></figure>`:""}
     <div class="article-body">${body}</div>
+    <p class="article-share"><span>${esc(a.share_message || "Ai aflat ceva nou? Spune-i unui prieten!")}</span> <a href="${esc(articleUrl.href)}">${esc(a.share_link_label || "Link articol")}</a></p>
     ${sourceMarkup}
     ${gallery.length?`<section class="gallery"><h2>Galerie imagini</h2><div class="gallery-carousel"><button class="gallery-arrow gallery-prev" data-gallery-prev aria-label="Imaginea anterioară">‹</button><button class="gallery-slide" data-gallery="0" aria-label="Deschide galeria fullscreen"><img src="${esc(gallery[0].image)}" alt="${esc(gallery[0].caption||"")}" loading="lazy"><span class="gallery-caption">${esc(gallery[0].caption||"")}</span></button><button class="gallery-arrow gallery-next" data-gallery-next aria-label="Imaginea următoare">›</button></div><div class="gallery-count">1 / ${gallery.length}</div></section>`:""}
   </article>`;

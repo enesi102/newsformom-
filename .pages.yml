@@ -68,6 +68,14 @@ content:
           media: images
           path: news
           rename: safe
+      - name: share_message
+        label: Mesaj de distribuire
+        type: string
+        default: "Ai aflat ceva nou? Spune-i unui prieten!"
+      - name: share_link_label
+        label: Text link articol
+        type: string
+        default: "Link articol"
       - name: gallery
         label: Galerie imagini
         type: object

@@ -105,6 +105,9 @@ figcaption{font-size:.82rem;font-style:italic;color:#747e78;text-align:center;ma
 .article-body blockquote{border-left:3px solid #aeb6bc;margin:1.4em 0;padding:.2em 1em;color:#535c63}
 .article-body ul,.article-body ol{padding-left:1.3em}
 .article-body a{color:var(--accent)}
+.article-share{margin:28px 0 0;padding:16px 0;border-top:1px solid var(--line);font-weight:700}
+.article-share a{color:var(--accent)}
+.article-share a:hover{text-decoration-thickness:2px}
 .gallery{margin-top:42px;padding-top:25px;border-top:1px solid var(--line)}
 .gallery-carousel{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:10px}
 .gallery-slide{border:0;padding:0;background:none;cursor:zoom-in;text-align:center;color:var(--muted);font:inherit}
