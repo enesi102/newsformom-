@@ -61,6 +61,7 @@ content:
         list: true
       - name: body
         label: Continut
+        description: "Adauga fotografii intre paragrafe cu butonul de imagine din editor."
         type: rich-text
         options:
           format: markdown
@@ -97,8 +98,10 @@ content:
     filename: "{slug}.json"
     view:
       primary: name
-      sort: name
-      order: asc
+      sort: [name]
+      default:
+        sort: name
+        order: asc
     fields:
       - name: name
         label: Nume autor
@@ -117,8 +120,10 @@ content:
     filename: "{slug}.json"
     view:
       primary: name
-      sort: name
-      order: asc
+      sort: [name]
+      default:
+        sort: name
+        order: asc
     fields:
       - name: name
         label: Nume categorie
