@@ -266,10 +266,27 @@ function renderArticle(id) {
     </header>
     ${a.hero_image?`<figure class="hero-figure"><img src="${esc(a.hero_image)}" alt="${esc(a.hero_caption||a.title)}" loading="eager"><figcaption>${esc(a.hero_caption||"")}</figcaption></figure>`:""}
     <div class="article-body">${body}</div>
-    <p class="article-share"><span>${esc(a.share_message || "Ai aflat ceva nou? Spune-i unui prieten!")}</span> <a href="${esc(articleUrl.href)}">${esc(a.share_link_label || "Link articol")}</a></p>
+    <p class="article-share"><span>${esc(a.share_message || "Ai aflat ceva nou? Spune-i unui prieten!")}</span> <button class="article-share-link" type="button" aria-label="Copiază linkul articolului">${esc(a.share_link_label || "Link articol")}</button><span class="article-share-status" role="status" aria-live="polite"></span></p>
     ${sourceMarkup}
     ${gallery.length?`<section class="gallery"><h2>Galerie imagini</h2><div class="gallery-carousel"><button class="gallery-arrow gallery-prev" data-gallery-prev aria-label="Imaginea anterioară">‹</button><button class="gallery-slide" data-gallery="0" aria-label="Deschide galeria fullscreen"><img src="${esc(gallery[0].image)}" alt="${esc(gallery[0].caption||"")}" loading="lazy"><span class="gallery-caption">${esc(gallery[0].caption||"")}</span></button><button class="gallery-arrow gallery-next" data-gallery-next aria-label="Imaginea următoare">›</button></div><div class="gallery-count">1 / ${gallery.length}</div></section>`:""}
   </article>`;
+  let toastTimeout;
+  $(".article-share-link").addEventListener("click", async () => {
+    const status = $(".article-share-status");
+    try {
+      await navigator.clipboard.writeText(articleUrl.href);
+      status.textContent = "Link copiat";
+    } catch (error) {
+      status.textContent = "Nu s-a putut copia linkul.";
+      console.error("Could not copy article link.", error);
+    }
+    status.classList.add("visible");
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      status.classList.remove("visible");
+      status.textContent = "";
+    }, 2500);
+  });
   state.currentGallery=gallery;
   let carouselIndex=0;
   const carouselImage=()=>{
