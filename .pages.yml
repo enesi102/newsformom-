@@ -71,7 +71,7 @@ content:
       - name: share_message
         label: Mesaj de distribuire
         type: string
-        default: "Ai aflat ceva nou? Spune-i unui prieten!"
+        default: "Ai aflat ceva nou? Trimite articolul și unui prieten și nu uitați să împărtășiți impresii!"
       - name: share_link_label
         label: Text link articol
         type: string
